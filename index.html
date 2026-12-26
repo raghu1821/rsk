@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#49263c">
+  <meta name="description" content="Raghavendra Karakanalli, computer science student at Bangalore Institute of Technology. Projects, education, experience and personal profile.">
+  <title>Raghavendra Karakanalli · Developer portfolio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/jquery.min.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap topbar">
+      <a href="index.html" aria-label="Raghavendra Karakanalli, home">
+        <img class="logo" src="assets/mark.svg" alt="RK" width="62" height="43">
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html#about">About me</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="resume.html">Résumé</a>
+        <a href="biodata.html">Bio-data</a>
+        <a class="contact-link" href="index.html#contact">Contact me</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <img class="portrait" src="assets/portrait-peach.jpg" width="774" height="782"
+           alt="Raghavendra Karakanalli" fetchpriority="high">
+      <div class="wrap intro">
+        <p class="hello">Hi, I’m</p>
+        <h1 id="name">Raghavendra<br>Karakanalli<span>.</span></h1>
+        <p class="role">Computer Science Student</p>
+        <div class="socials">
+          <a href="mailto:raghavendrakarkanaler@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg> Email me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <p>I’m from Bidar and study computer science at Bangalore Institute of Technology. I like building tools that help me study, from practising viva questions to seeing how an automaton reads a string.</p>
+        <div class="about-links">
+          <a class="button" href="resume.html">View résumé</a>
+          <a href="biodata.html">View bio-data</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap block">
+      <h2 class="framed">Skills</h2>
+      <ul class="skills">
+        <li><span class="py" aria-hidden="true">Py</span>Python</li>
+        <li><span class="cpp" aria-hidden="true">C++</span>C++</li>
+        <li><span class="java" aria-hidden="true">J</span>Java</li>
+        <li><span class="js" aria-hidden="true">JS</span>JavaScript</li>
+        <li><span class="html" aria-hidden="true">&lt;/&gt;</span>HTML &amp; CSS</li>
+        <li><span class="react" aria-hidden="true">⚛</span>React</li>
+        <li><span class="flask" aria-hidden="true">Fl</span>Flask</li>
+        <li><span class="sql" aria-hidden="true">SQL</span>MySQL</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="work">
+      <div class="wrap block">
+        <h2 class="framed">Projects</h2>
+        <button class="note-toggle" type="button" aria-expanded="false"
+                aria-controls="note-1 note-2 note-3 note-4" hidden>Show technical details</button>
+        <div class="projects">
+          <article class="project">
+            <img class="cover" src="assets/viva.svg" width="600" height="258" loading="lazy" alt="">
+            <h3>VivaVerse</h3>
+            <p>A mock viva tool that asks questions about a student’s notes or project and gives feedback on each answer.</p>
+            <p class="technical" id="note-1">PDF.js reads uploaded documents. The review screen groups responses by topic so students can return to questions they found difficult.</p>
+            <div class="tools"><span>React · JavaScript · PDF.js</span>
+              <a href="https://vivaverse-practice.joy-root-6941.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="VivaVerse live demo (opens in a new tab)">Live demo</a>
+            </div>
+          </article>
+          <article class="project">
+            <img class="cover" src="assets/match.svg" width="600" height="258" loading="lazy" alt="">
+            <h3>PracticeMatch</h3>
+            <p>An offline practice tool that suggests a new coding problem based on the technique used in a previous one.</p>
+            <p class="technical" id="note-2">A local matching model compares the problem with a bank of exercises. The browser keeps saved problems and notes on the same device.</p>
+            <div class="tools"><span>JavaScript · Node.js</span>
+              <a href="https://practicematch.raghu-s-k-3899.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="PracticeMatch live demo (opens in a new tab)">Live demo</a>
+            </div>
+          </article>
+          <article class="project">
+            <img class="cover" src="assets/trace.svg" width="600" height="258" loading="lazy" alt="">
+            <h3>StateTrace</h3>
+            <p>A Theory of Computation project that shows how a finite automaton checks a password one character at a time.</p>
+            <p class="technical" id="note-3">Each state records the length reached and the types of characters seen. Students can step through the transitions and export the trace as a PDF.</p>
+            <div class="tools"><span>JavaScript · Finite automata · PDF</span>
+              <a href="https://statetrace-lab.joy-root-6941.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="StateTrace live demo (opens in a new tab)">Live demo</a>
+            </div>
+          </article>
+          <article class="project">
+            <img class="cover" src="assets/pass.svg" width="600" height="258" loading="lazy" alt="">
+            <h3>Bus Pass Management System</h3>
+            <p>A web application for applying for a bus pass, reviewing documents and generating a printable pass with a QR code.</p>
+            <p class="technical" id="note-4">Flask handles the application flow, MySQL stores route and pass records, and ReportLab creates a PDF after approval.</p>
+            <div class="tools"><span>Python · Flask · MySQL · ReportLab</span>
+              <a href="https://busspass-pro.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Bus Pass Management System live demo (opens in a new tab)">Live demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap block contact">
+      <h2 class="framed">Contact</h2>
+      <p>Have a question about one of my projects?</p>
+      <a class="mail" href="mailto:raghavendrakarkanaler@gmail.com">raghavendrakarkanaler@gmail.com</a>
+      <button id="copy" type="button" hidden>Copy email</button>
+      <span id="status" role="status"></span>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© Raghavendra Karakanalli</span>
+      <a href="mailto:raghavendrakarkanaler@gmail.com">Email</a>
+      <a class="back" href="#top">Back to top</a>
+    </div>
+    <p class="wrap credit">Layout adapted from <a href="https://www.figma.com/community/file/897605510384968096/portfolio-tomasz-gajda">Tomasz Gajda’s portfolio</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Custom code, colours and illustrations.</p>
+  </footer>
+</body>
+</html>

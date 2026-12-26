@@ -1,0 +1,282 @@
+/* 1. Shared colours and typography */
+@font-face {
+  font-family: Manrope;
+  src: url(assets/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --paper: #fff8f8;
+  --ink: #351e30;
+  --muted: #6b4658;
+  --accent: #9c3055;
+  --dark: #49263c;
+  --blush: #ffe6e7;
+  --pink: #ffcfcf;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 1rem/1.65 Manrope, Arial, sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #be396d; outline-offset: 5px; }
+.wrap { width: min(84%, 1320px); margin-inline: auto; }
+.skip { position: absolute; top: -100px; z-index: 5; padding: 12px; background: white; }
+.skip:focus { top: 4px; }
+
+/* 2. One header shared by three pages */
+.masthead { position: relative; z-index: 2; background: var(--dark); }
+.home .masthead { position: absolute; inset: 0 0 auto; background: transparent; }
+.topbar, nav, .about-links, .socials, .foot, .tools {
+  display: flex;
+  align-items: center;
+}
+.topbar { justify-content: space-between; min-height: clamp(100px, 8.8vw, 134px); }
+.logo { display: block; width: 58px; height: auto; }
+.profile .logo { filter: brightness(0) invert(1); }
+nav { gap: clamp(16px, 1.65vw, 35px); color: white; }
+.home nav, .home .menu { color: #30182b; }
+.home nav a:hover { color: #641436; }
+nav a, .menu { text-decoration: none; font-size: clamp(.88rem, 1.05vw, 1rem); font-weight: 750; }
+nav a:hover, nav a[aria-current], .about a:hover, footer a:hover { color: var(--pink); }
+.contact-link {
+  padding: .85em 1.6em;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 40px;
+  text-transform: uppercase;
+  font-size: .81rem;
+  letter-spacing: .04em;
+}
+.home .contact-link { background: var(--accent); color: white; }
+.home nav .contact-link:hover { background: #7e2146; color: white; }
+.profile .contact-link:hover { background: var(--pink); color: var(--ink); }
+
+/* 3. The angled split and warm portrait crop */
+.hero {
+  min-height: clamp(650px, max(50vw, 85svh), 930px);
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  background: #ebb8b5;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blush);
+  clip-path: polygon(0 0, 51% 0, 43% 100%, 0 100%);
+}
+.portrait {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 57%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  z-index: -2;
+}
+.intro { padding: 120px 0 60px; }
+.hello { color: var(--accent); font-size: clamp(1.55rem, 2.25vw, 2.2rem); font-weight: 750; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 5.5vw, 5.45rem); letter-spacing: -.065em; line-height: 1.06; font-weight: 800; }
+.intro h1 { margin: .36em 0 .26em -.045em; }
+h1 span { color: var(--accent); }
+.role { font-size: clamp(1.05rem, 1.65vw, 1.6rem); font-weight: 650; color: var(--muted); }
+.socials { gap: 1.1rem; margin-top: clamp(34px, 4vw, 68px); }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 46px;
+  padding: .55rem 1.05rem;
+  text-decoration: none;
+  font-weight: 750;
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--pink);
+  box-shadow: 1px 4px 6px #6b304829;
+  transition: transform .18s, background .18s;
+}
+.socials a:hover { background: #fff; transform: translateY(-3px); }
+
+/* 4. The short biography and skills */
+.about { position: relative; overflow: hidden; color: white; background: var(--dark); padding: 3.25rem 0; }
+.about::after {
+  content: "</>";
+  position: absolute;
+  right: 6%;
+  top: 44%;
+  transform: translateY(-50%) rotate(-12deg);
+  color: #ffffff0b;
+  font: 800 clamp(190px, 22vw, 360px)/1 Manrope, sans-serif;
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+.about h2, .framed, .kicker {
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.about h2 { color: var(--pink); }
+.about p { max-width: min(70ch, 68%); margin: 1.1rem 0 1.6rem; color: #fbe8ed; }
+.about-links { gap: 1.8rem; font-size: .9rem; font-weight: 700; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 750;
+  border: 1px solid;
+  padding: .68rem 1.1rem;
+}
+.about .button { padding: .12rem 1rem; border-width: 0 2px; }
+.block { padding-block: clamp(4rem, 6.6vw, 6rem); }
+.framed { width: fit-content; margin: auto; padding: .72em 1.7em; border: 4px solid var(--accent); }
+.skills {
+  max-width: 840px;
+  padding: 0;
+  margin: 3.8rem auto 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.75rem 1rem;
+}
+.skills li { display: grid; justify-items: center; gap: .8rem; font-weight: 700; }
+.skills span { display: grid; place-items: center; width: 60px; height: 60px; font: 800 28px/1 Manrope, sans-serif; letter-spacing: -.065em; }
+.py { color: #265b92; border-bottom: 6px solid #ecb839; }
+.cpp { color: white; background: #21588e; clip-path: polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%); }
+.skills .java { color: #b83816; font: italic 700 52px Georgia, serif; }
+.skills .js { background: #f4cf37; align-items: end; justify-items: end; padding: 5px; }
+.html { color: #ba431e; }
+.skills .react { color: #137590; font: 58px/1 "Segoe UI Symbol", sans-serif; }
+.skills .flask { color: white; background: var(--ink); border-radius: 50%; font-family: Georgia, serif; }
+.sql { color: #116279; border-block: 3px solid; border-radius: 25%; }
+
+/* 5. An equal grid for all four projects */
+.work { background: #fff; }
+.note-toggle, #copy { color: var(--accent); display: block; margin: 1.5rem auto; padding: .4rem; font-size: .92rem; font-weight: 750; text-decoration: underline; text-underline-offset: .32em; }
+.note-toggle:hover, #copy:hover { color: var(--ink); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.8rem 4%; margin-top: 2.6rem; }
+.project { display: flex; flex-direction: column; align-items: start; gap: .75rem; }
+.cover { width: 100%; height: auto; display: block; margin-bottom: .75rem; }
+.project h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -.045em; line-height: 1.25; }
+.project p { color: #583d4b; max-width: 60ch; }
+.project .technical { border-left: 2px solid var(--accent); padding-left: 1rem; }
+.tools { width: 100%; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: auto; padding-top: .45rem; font-size: .9rem; font-weight: 750; }
+.tools a { color: var(--accent); }
+.tools a:hover { color: var(--ink); }
+.tools span { color: var(--muted); font-weight: 600; margin-right: auto; }
+
+/* 6. Contact and footer */
+.contact { text-align: center; }
+.contact p { margin: 2.2rem auto .6rem; }
+.mail { font-size: clamp(1rem, 2.4vw, 2rem); font-weight: 750; letter-spacing: -.035em; overflow-wrap: anywhere; }
+#copy { margin: 1rem auto 0; }
+#status { display: block; min-height: 1.5em; font-size: .9rem; }
+footer { background: var(--dark); color: white; }
+.foot { gap: 1.25rem; padding-block: 1.8rem; flex-wrap: wrap; font-size: .9rem; }
+.foot span { margin-right: auto; }
+.foot a { font-weight: 700; text-decoration: none; }
+.credit { padding: 0 0 1.5rem; color: #eac6d3; font-size: .83rem; }
+
+/* 7. Résumé and bio-data */
+.profile main { max-width: 1120px; padding-bottom: 3rem; }
+.page-title, .chapter article { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.page-title { align-items: center; padding: 4rem 0 3rem; }
+.kicker { font-size: .82rem; color: var(--accent); margin-bottom: .8rem; }
+.chapter { display: grid; grid-template-columns: minmax(185px, 28%) 1fr; border-top: 1px solid #e6c9d1; padding: 2.3rem 0; }
+.chapter h2 { color: var(--accent); font-size: 1.55rem; line-height: 1.25; letter-spacing: -.04em; }
+.chapter h3 { font-size: 1.13rem; }
+.chapter p, dd { color: #503946; }
+.chapter article + article { margin-top: 1.4rem; }
+.chapter p + p, .school { margin-top: .35rem; }
+.date { white-space: nowrap; font-size: .93rem; font-weight: 700; color: var(--accent); }
+dl { display: grid; grid-template-columns: minmax(135px, 30%) minmax(0, 1fr); gap: 1rem; }
+dt { font-weight: 750; }
+dd { overflow-wrap: anywhere; }
+
+/* 8. Smaller screens */
+@media (max-width: 1370px) {
+  .wrap { width: 88%; }
+  nav { gap: 1.4vw; }
+  .contact-link { padding: .8em 1.1em; }
+}
+@media (max-width: 1150px) {
+  .topbar { min-height: 82px; flex-wrap: wrap; padding-block: 1rem; }
+  .logo { width: 49px; }
+  .menu { display: block; margin-left: auto; padding: .5rem .8rem; border: 1px solid currentColor; color: white; }
+  nav { width: 100%; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; background: var(--dark); padding: .9rem; }
+  nav a { display: flex; align-items: center; min-height: 44px; }
+  .home:has(.menu[hidden]) .masthead { position: relative; background: var(--dark); }
+  .home:has(.menu[hidden]) .logo { filter: brightness(0) invert(1); }
+  .home .menu { background: #ffeff0ed; }
+  .home nav { color: white; }
+  .home nav a:hover { color: var(--pink); }
+  .home .contact-link { background: var(--blush); color: var(--ink); }
+  .intro { padding-top: 90px; }
+  .about p { max-width: 85%; }
+  .hero { min-height: clamp(540px, 65vw, 720px); }
+}
+@media (max-width: 740px) {
+  .hero { display: flex; flex-direction: column; min-height: auto; background: var(--blush); }
+  .hero::before { display: none; }
+  .portrait { position: static; width: 100%; height: clamp(345px, 54svh, 490px); object-position: 50% 8%; }
+  .intro { width: 100%; position: relative; margin-top: -50px; padding: 66px 7% 42px; background: var(--blush); clip-path: polygon(0 43px,100% 0,100% 100%,0 100%); }
+  .hello { color: var(--accent); font-size: 1.28rem; }
+  .intro h1 { font-size: clamp(2rem, 11.2vw, 4rem); margin-block: .2em; }
+  .socials { margin-top: 1.4rem; gap: 1rem; }
+  .socials a { min-height: 44px; }
+  .about p { max-width: none; }
+  .about::after { display: none; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .projects { grid-template-columns: 1fr; gap: 3.1rem; }
+  .framed { font-size: 1.26rem; padding: .72em 1.35em; }
+  .foot span { width: 100%; }
+  .foot { gap: .95rem; }
+  .page-title, .chapter article { align-items: start; flex-direction: column; gap: .45rem; }
+  .page-title { gap: 1.5rem; padding: 2.8rem 0 2rem; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; padding: 1.8rem 0; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  dd + dt { margin-top: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .socials a { transition: none; }
+}
+
+/* 9. A text-only print layout for the profile pages */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { font: 10pt/1.36 Arial, sans-serif; background: white; color: #111; }
+  .wrap { width: 100%; }
+  .masthead, .skip, footer, .note-toggle, #copy, .cover, .socials, .portrait, .hero::before, .about::after { display: none !important; }
+  .hero, .intro, .work, .about { display: block; min-height: 0; background: white; color: black; margin: 0; padding: 0; clip-path: none; }
+  .about p { color: black; max-width: none; }
+  .about h2, .hello, .chapter h2, .date, .tools a { color: inherit; }
+  .page-title, .block { padding: 3mm 0; }
+  h1, .intro h1 { font-size: 26pt; }
+  .chapter { grid-template-columns: 24% 1fr; padding: 3.5mm 0; gap: 3mm; break-inside: avoid; }
+  .chapter h2 { font-size: 13pt; }
+  .chapter h3 { font-size: 11pt; }
+  .chapter article { flex-direction: row; }
+  .chapter article + article { margin-top: 2.5mm; }
+  .date { font-size: 9pt; }
+  dl { grid-template-columns: 30% 1fr; gap: 2mm; }
+  dd + dt { margin-top: 0; }
+  a { text-decoration: none; }
+}
