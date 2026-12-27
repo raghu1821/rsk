@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" fill="none">
+  <title>Three layers of a web application</title>
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#7297e3" opacity=".34"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".34" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edge"><ellipse cx="218" cy="171" rx="224" ry="177" fill="url(#fade)"/></mask>
+    <linearGradient id="blue" x1=".08" y1="0" x2=".83" y2="1">
+      <stop stop-color="#739dff"/><stop offset=".48" stop-color="#3974f7"/><stop offset="1" stop-color="#1b51d5"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#234fbc"/><stop offset=".49" stop-color="#1946ac"/>
+      <stop offset=".53" stop-color="#113ea5"/><stop offset="1" stop-color="#123eaa"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#edf5ff"/><stop offset=".49" stop-color="#c3daff"/>
+      <stop offset=".53" stop-color="#b3cdff"/><stop offset="1" stop-color="#d9e6ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#dbe8ff"/><stop offset="1" stop-color="#fbfdff"/>
+    </linearGradient>
+    <path id="top" d="M114 128Q102 121 114 114L207 60Q220 53 233 60L326 114Q338 121 326 128L233 182Q220 189 207 182Z"/>
+    <path id="wall" d="M108 121V140Q108 145 114 148L207 202Q220 209 233 202L326 148Q332 145 332 140V121L220 181Z"/>
+    <g id="plate" stroke="#82a7eb" stroke-width="1.25" stroke-linejoin="round">
+      <use href="#wall" fill="url(#rim)"/><use href="#top" fill="url(#glass)"/>
+      <path d="m125 145 26 15" stroke="#7b9bdb" stroke-width="3" stroke-linecap="round"/>
+      <path d="m290 160 4-2.3m5-3 4-2.3m5-3 4-2.3" stroke="#4278d7" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M0 0h440v340H0z" fill="url(#dots)" mask="url(#edge)"/>
+  <g stroke="#729afa" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-dasharray="3 6" d="m83 239 137 79 138-79-138-80zM92 161l128-74 132 77"/>
+    <path d="M139 162 47 109m97 81-53 30H33m108 19-67 38v19M312 175l55-32v-33l32-19m-69 94 41 24h37m-112 34 54 31h42"/>
+    <g stroke="#3770e9" fill="white" stroke-width="2.1">
+      <circle cx="47" cy="109" r="4.6"/><circle cx="33" cy="220" r="4.6"/><circle cx="74" cy="296" r="4.6"/>
+      <circle cx="399" cy="91" r="4.6"/><circle cx="408" cy="209" r="4.6"/><circle cx="392" cy="274" r="4.6"/>
+    </g>
+  </g>
+  <use href="#plate" y="92"/>
+  <use href="#plate" y="46"/>
+  <use href="#wall" fill="url(#side)" stroke="#234fb9"/>
+  <use href="#top" fill="url(#blue)" stroke="#4079ef"/>
+  <g stroke="#fff" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m196 106-26 6 16 16m58-12 19 17-28 5m-35 1 39-35"/>
+  </g>
+  <path d="m290 160 4-2.3m5-3 4-2.3m5-3 4-2.3" stroke="#cbdfff" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

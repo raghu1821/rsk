@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rsk
+    runtime: static
+    branch: codex/rsk-simple
+    buildCommand: echo "Static portfolio ready"
+    staticPublishPath: ./public
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

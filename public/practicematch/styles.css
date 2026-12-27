@@ -1,0 +1,79 @@
+:root { color-scheme: light; --ink: #182b2c; --teal: #17685b; --line: #cbd4c9; --muted: #4b6059; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f7f1; color: var(--ink); font-family: "DM Sans", "Segoe UI", sans-serif; line-height: 1.55; }
+header { border-bottom: 1px solid var(--line); }
+.header-inner, main { width: min(1080px, calc(100% - 48px)); margin: auto; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 13px; font-size: 1.25rem; font-weight: 750; letter-spacing: -.05em; }
+.mark { position: relative; width: 24px; height: 25px; }
+.mark::before, .mark::after { content: ""; position: absolute; width: 12px; height: 21px; border-radius: 2px; transform: skewY(-15deg); background: var(--teal); }
+.mark::after { top: 4px; left: 10px; background: #b8d575; }
+.collection, label, .examples > span, #counter, #bank-count { font-size: .84rem; color: var(--muted); }
+main { padding: 50px 0 42px; }
+.intro { margin-bottom: 30px; }
+h1, h3 { font-family: "DM Serif Text", Georgia, serif; font-weight: 500; }
+h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); line-height: .99; letter-spacing: -.055em; margin: 0; }
+h1 em { color: var(--teal); font-weight: 400; }
+.intro p { margin: 18px 0 0; color: var(--muted); }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: 18px; align-items: stretch; }
+.panel { border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3.3vw, 34px); }
+.input-panel { background: #fffef9; }
+.result-panel { background: #eaf0e4; border-top: 4px solid var(--teal); }
+h2 { font-size: 1.14rem; margin: 0; letter-spacing: -.025em; }
+label { display: block; margin: 20px 0 7px; font-weight: 600; }
+textarea { display: block; width: 100%; min-height: 140px; resize: vertical; padding: 12px 14px; border: 1px solid #a7b4a9; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; line-height: 1.45; }
+button, summary { cursor: pointer; font: inherit; }
+button { border: 1px solid #a0b3a5; border-radius: 7px; color: var(--ink); background: transparent; padding: 7px 12px; }
+button:hover { background: #e3ecdd; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #2a7f85; outline-offset: 3px; }
+.primary { margin: 13px 0 0; padding: 9px 17px; background: var(--teal); border-color: var(--teal); color: white; font-weight: 650; }
+.primary:hover { background: #0d5146; }
+.primary span { margin-left: 12px; }
+.examples { padding-top: 18px; }
+#examples, .result-actions, .bank-group { display: flex; gap: 7px; flex-wrap: wrap; }
+#examples { margin-top: 6px; }
+#examples button, .bank-group button { font-size: .84rem; padding: 5px 10px; border-radius: 16px; }
+.result-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #bfccba; }
+h3 { font-size: 2rem; letter-spacing: -.035em; line-height: 1.15; margin: 19px 0 8px; }
+.result-actions { margin: 20px 0 12px; }
+.result-actions button { background: #fcfcf6; font-size: .91rem; }
+.result-actions button:hover { background: #f2f6ea; }
+.disclosure { margin-top: 11px; border-top: 1px solid #c5d1bf; padding-top: 9px; }
+summary { font-weight: 600; }
+.disclosure p { margin: 8px 0; }
+.library { margin-top: 20px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+#bank-count { margin-left: 8px; font-weight: 400; }
+#bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 16px; padding-bottom: 12px; }
+#bank h4 { margin: 0 0 7px; }
+@media (max-width: 720px) { .workspace { grid-template-columns: 1fr; } main { padding-top: 32px; } .header-inner, main { width: min(100% - 28px,1080px); } }
+@media (max-width: 380px) { .collection { font-size: .72rem; } }
+nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+nav a, .empty-link { color: var(--teal); text-decoration: none; font-weight: 650; }
+nav a { border-radius: 8px; padding: 7px 12px; font-size: .9rem; }
+nav a[aria-current="page"] { background: #dfebdc; color: #164f44; }
+nav a:hover, .empty-link:hover { text-decoration: underline; }
+#saved-count { font-size: .8rem; margin-left: 3px; }
+#notebook-entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; align-items: start; }
+.notebook-card { background: #fffef9; }
+.notebook-card h2 { font-family: "DM Serif Text", Georgia, serif; font-size: 1.7rem; }
+.notebook-card textarea { min-height: 74px; margin-top: 5px; font-size: .96rem; font-weight: 400; }
+.notebook-footer, .solved-label { display: flex; align-items: center; gap: 6px; }
+.notebook-footer { justify-content: space-between; margin-top: 12px; }
+.solved-label { margin: 0; }
+.solved-label input { accent-color: var(--teal); width: 17px; height: 17px; }
+.save-button[aria-pressed="true"] { color: var(--teal); border-color: var(--teal); }
+[hidden] { display: none !important; }
+.example-panel { margin: 16px 0; padding: 14px 16px; background: #f9fbf5; border: 1px solid var(--line); border-radius: 9px; }
+.example-panel > p { margin: 10px 0; }
+.order-constraints { color: var(--muted); font-weight: 600; }
+.answer-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.answer-form label { margin: 0; flex: 1 1 120px; }
+.answer-form input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #a7b4a9; border-radius: 7px; background: white; color: var(--ink); font: inherit; font-size: 1rem; }
+.answer-form input:focus-visible { outline: 3px solid #2a7f85; outline-offset: 2px; }
+.answer-form button { color: white; background: var(--teal); border-color: var(--teal); }
+.answer-form button:hover { background: #0d5146; }
+.answer-feedback { font-size: .94rem; }
+.answer-feedback:empty { margin: 0; }
+.answer-feedback[data-correct="true"] { color: #155045; }
+a:focus-visible { outline: 3px solid #2a7f85; outline-offset: 3px; }
+@media (max-width: 520px) { .header-inner { flex-wrap: wrap; gap: 7px; padding: 13px 0; } nav a { padding: 6px 8px; } }

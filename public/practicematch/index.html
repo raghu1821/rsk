@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>PracticeMatch · Algorithm practice</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="problems.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="training-data.js" defer></script>
+  <script src="trained-model.js" defer></script>
+  <script src="semantic.js" defer></script>
+  <script src="matcher.js" defer></script>
+  <script src="notebook.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>PracticeMatch</span>
+    <nav aria-label="Main navigation">
+      <a href="#practice" id="practice-link">Find practice</a>
+      <a href="#notebook" id="notebook-link">My notebook <span id="saved-count">0</span></a>
+    </nav>
+  </div></header>
+  <main>
+    <div id="practice-view">
+    <section class="intro">
+      <h1>Find your next<br><em>practice problem.</em></h1>
+      <p>Paste a problem you’ve tried. Get a different challenge that practises the same technique.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Your starting problem</h2>
+        <form id="search">
+          <label for="query">Problem statement</label>
+          <textarea id="query" rows="6" maxlength="6000" placeholder="Describe the task, the allowed moves, and what you need to find." required></textarea>
+          <button class="primary" type="submit">Find a match <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="examples"><span>Try an example</span><div id="examples"></div></div>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-label">
+        <div class="result-top"><h2 id="result-label">Your practice match</h2><span id="counter"></span></div>
+        <div id="result"></div>
+      </section>
+    </div>
+    <details class="library"><summary>Explore the problem bank <span id="bank-count"></span></summary>
+      <p>Select a title to use it as your starting problem.</p><div id="bank"></div>
+    </details>
+    </div>
+    <section id="notebook-view" hidden aria-labelledby="notebook-heading">
+      <div class="intro">
+        <h1 id="notebook-heading">My <em>notebook.</em></h1>
+        <p id="notebook-summary"></p>
+      </div>
+      <div id="notebook-entries"></div>
+    </section>
+    <p id="storage-warning" role="status" hidden>Browser storage is unavailable. Your notebook will last for this session.</p>
+  </main>
+</body>
+</html>

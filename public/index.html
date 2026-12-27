@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raghavendra Karakanalli, computer science student at Bangalore Institute of Technology. Education, projects and live demos.">
+  <title>Portfolio | Raghavendra Karakanalli</title>
+  <link rel="icon" href="assets/rsk.svg">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><span aria-hidden="true">RSK</span>Raghavendra Karakanalli</a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+      <button class="plain" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle colour theme" hidden>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+      </button>
+      <a class="button email-button" href="mailto:raghavendrakarkanaler@gmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/></svg> Email me</a>
+      <button class="plain" id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div>
+        <p class="location"><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Bengaluru, India</p>
+        <h1>Raghavendra Karakanalli<span>.</span></h1>
+        <p class="role">Computer Science &amp; Engineering Student</p>
+        <p class="intro">I study at Bangalore Institute of Technology and expect to graduate in 2028. I build web apps that help students practise coding and prepare for viva exams.</p>
+        <div class="buttons">
+          <a class="button" href="resume.html"><svg class="icon file" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h6"/></svg> View Resume</a>
+          <a class="button outline" href="projects.html"><svg class="icon projects" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> View Projects</a>
+        </div>
+        <a class="email" href="mailto:raghavendrakarkanaler@gmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/></svg> raghavendrakarkanaler@gmail.com</a>
+      </div>
+      <img class="illustration" src="assets/stack.svg" alt="" width="440" height="340" fetchpriority="high">
+    </section>
+
+    <section class="row">
+      <h2><svg class="icon person" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3.5 21v-1a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7v1"/></svg> About me</h2>
+      <p>I’m interested in how students recognise an algorithm in a new problem. In PracticeMatch, I built a way to find exercises that share a solution technique. In StateTrace, I made the steps of a finite automaton visible so students can follow each decision.</p>
+    </section>
+    <section class="row">
+      <h2><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12-12 5 6-5 6M14 3l-4 18"/></svg> Technical skills</h2>
+      <dl class="facts">
+        <dt>Languages</dt><dd>Python, C++, Java, C, JavaScript, SQL</dd>
+        <dt>Frontend</dt><dd>HTML, CSS, React</dd>
+        <dt>Backend and data</dt><dd>Flask, REST APIs, MySQL</dd>
+        <dt>Core concepts</dt><dd>Data structures, algorithms, object-oriented programming, database design</dd>
+      </dl>
+    </section>
+    <section class="row">
+      <h2><svg class="icon projects" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Selected projects</h2>
+      <div class="list">
+        <article>
+          <h3>VivaVerse</h3>
+          <p>Turn notes, PDFs or code into mock viva questions and get feedback on each answer.</p>
+          <p class="tech">React · JavaScript · PDF.js</p>
+          <a class="demo" href="https://vivaverse-practice.joy-root-6941.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="VivaVerse live demo, opens in a new tab">Live demo</a>
+        </article>
+        <article>
+          <h3>PracticeMatch</h3>
+          <p>Find a new coding exercise that uses the same technique as a problem you’ve already solved.</p>
+          <p class="tech">JavaScript · Node.js</p>
+          <a class="demo" href="practicematch/index.html" target="_blank" rel="noopener noreferrer" aria-label="PracticeMatch live demo, opens in a new tab">Live demo</a>
+        </article>
+        <article>
+          <h3>StateTrace</h3>
+          <p>Follow a finite automaton as it checks a password, one character at a time.</p>
+          <p class="tech">JavaScript · Finite automata</p>
+          <a class="demo" href="https://statetrace-lab.joy-root-6941.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="StateTrace live demo, opens in a new tab">Live demo</a>
+        </article>
+        <a class="more" href="projects.html">View all projects</a>
+      </div>
+    </section>
+    <section class="row">
+      <h2><svg class="icon cap" aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v7"/></svg> Education</h2>
+      <div>
+        <h3>Bangalore Institute of Technology</h3>
+        <p>B.E. in Computer Science and Engineering · Class of 2028</p>
+        <p>CGPA 8.5/10</p>
+      </div>
+    </section>
+    <section class="row" id="contact">
+      <h2><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/></svg> Contact</h2>
+      <div>
+        <p>For project questions or internship opportunities, you can reach me by email.</p>
+        <div class="contact">
+          <a id="address" href="mailto:raghavendrakarkanaler@gmail.com">raghavendrakarkanaler@gmail.com</a>
+          <button id="copy" class="plain" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
+          <span id="status" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 Raghavendra Karakanalli</span>
+      <a href="mailto:raghavendrakarkanaler@gmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/></svg> raghavendrakarkanaler@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
